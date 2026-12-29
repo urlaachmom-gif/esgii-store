@@ -1,4 +1,4 @@
-  import { useEffect, useMemo, useState } from 'react';
+ import { useEffect, useMemo, useState } from 'react';
   import './App.css';
   import { supabase } from './supabaseClient';
   
@@ -167,16 +167,11 @@
   
       if (error) {
         console.error('Products loading error:', error);
-        setProducts(defaultProducts);
+        setAdminMessage('Бүтээгдэхүүн ачаалахад алдаа гарлаа: ' + error.message);
       } else {
-        const savedProducts = data || [];
-        const savedNames = new Set(savedProducts.map((p) => p.name));
-  
-        const remainingDefaults = defaultProducts.filter(
-          (p) => !savedNames.has(p.name)
-        );
-  
-        setProducts([...savedProducts, ...remainingDefaults]);
+        // Зөвхөн Supabase-д хадгалагдсан бүтээгдэхүүнийг харуулна.
+        // Ингэснээр устгасан бүтээгдэхүүн defaultProducts-оос буцаж нэмэгдэхгүй.
+        setProducts(data || []);
       }
   
       setProductsLoading(false);
