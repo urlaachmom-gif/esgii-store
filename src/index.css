@@ -1,4 +1,4 @@
-:root {
+ :root {
   font-family: 'DM Sans', sans-serif;
   color: #29231e;
   background: #f7f4ed;
@@ -8,8 +8,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-{
-
+*{
   box-sizing: border-box;
 }
 
@@ -20,13 +19,9 @@ html {
 
 body {
   min-width: 320px;
-  min-height: 100vh;
   margin: 0;
-}
-
-#root {
-  min-height: 100vh;
-  width: 100%;
+  background: #f7f4ed;
+  color: #29231e;
 }
 
 button,
@@ -38,4 +33,27 @@ select {
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: #b9a18c;
+  color: #fff;
 }
