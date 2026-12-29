@@ -1024,7 +1024,7 @@
          >
            Facebook — Emeegiinuglaash
          </a>
-         <small>© {new Date().getFullYear()} ESGII. Бүх эрх хуулиар хамгаалагдсан.</small>
+         <small>© {new Date().getFullYear()} EMEEGIINUGLAASH. Бүх эрх хуулиар хамгаалагдсан.</small>
        </footer>
      </div>
    );
