@@ -488,7 +488,7 @@
        return (
          <main className="admin-login-page">
            <form className="admin-login-card" onSubmit={handleLogin}>
-             <span className="eyebrow">ESGII STORE</span>
+             <span className="eyebrow">EMEEGIINUGLAASH STORE</span>
              <h1>Админ нэвтрэх</h1>
              <p>Дэлгүүрийн удирдлагын хэсэг</p>
  
@@ -524,7 +524,7 @@
      return (
        <main className="admin-page">
          <header className="admin-topbar">
-           <a href="/" className="brand-name">ESGII<span>.</span></a>
+           <a href="/" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
            <div>
              <span>Удирдлагын хэсэг</span>
              <button className="logout-button" onClick={handleLogout}>
@@ -785,7 +785,7 @@
    return (
      <div className="storefront">
        <header className="navbar">
-         <a href="/" className="brand-name">ESGII<span>.</span></a>
+         <a href="/" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
          <nav>
            <a href="#products">Бүтээгдэхүүн</a>
            <a href="#about">Бидний тухай</a>
@@ -989,7 +989,7 @@
                  <p><strong>Данс эзэмшигч:</strong> Маналжав Буян</p>
                  <p><strong>Дансны дугаар:</strong> 180005005250800481</p>
                  <p><strong>Шилжүүлэх дүн:</strong> {formatPrice(paymentOrder.total_price)}</p>
-                 <p><strong>Гүйлгээний утга:</strong> ESGII-{paymentOrder.id}</p>
+                 <p><strong>Гүйлгээний утга:</strong> EMEEGIINUGLAASH-{paymentOrder.id}</p>
                  <div>
                    <label>Шилжүүлгийн баримтын зураг (5MB хүртэл)</label>
                    <input type="file" accept="image/*" onChange={(e) => setReceiptFile(e.target.files?.[0] || null)} />
@@ -1008,14 +1008,14 @@
            <h2>Монгол эсгий урлалын үнэ цэнэ</h2>
            <p>
              Эртний уламжлал, байгалийн материал, орчин үеийн загварыг
-             хослуулан бүтээсэн ESGII. Бид монгол ур хийцийг өдөр тутмын
+             хослуулан бүтээсэн EMEEGIINUGLAASH. Бид монгол ур хийцийг өдөр тутмын
              амьдралд ойртуулж, өв соёлоо шинэ өнгө төрхөөр хүргэхийг зорьдог.
            </p>
          </section>
        </main>
  
        <footer className="footer" id="contact">
-         <a href="/" className="brand-name">ESGII<span>.</span></a>
+         <a href="/" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
          <p>Монгол урлал. Байгалийн мэдрэмж.</p>
          <a
            href="https://www.facebook.com/share/1dNWU2JQGY/"
