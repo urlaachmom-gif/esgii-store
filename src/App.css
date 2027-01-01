@@ -34,6 +34,34 @@ body {
   font-family: 'Manrope', 'DM Sans', sans-serif;
 }
 
+:root {
+  --mouse-x: 50vw;
+  --mouse-y: 35vh;
+}
+
+/* A subtle blue/teal pool of light that tracks the desktop cursor. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(440px circle at var(--mouse-x) var(--mouse-y), rgba(36, 123, 255, .13), transparent 62%),
+    radial-gradient(260px circle at var(--mouse-x) var(--mouse-y), rgba(24, 217, 208, .09), transparent 68%);
+  opacity: .95;
+  transition: opacity .25s ease;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body::after { display: none; }
+}
+
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }

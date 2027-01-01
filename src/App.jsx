@@ -42,6 +42,16 @@
   
    function App() {
      const isAdminPage = window.location.pathname === '/admin';
+ 
+     // Soft neon spotlight that follows the mouse across the page.
+     useEffect(() => {
+       const moveSpotlight = (event) => {
+         document.documentElement.style.setProperty('--mouse-x', `${event.clientX}px`);
+         document.documentElement.style.setProperty('--mouse-y', `${event.clientY}px`);
+       };
+       window.addEventListener('mousemove', moveSpotlight, { passive: true });
+       return () => window.removeEventListener('mousemove', moveSpotlight);
+     }, []);
    
      const [products, setProducts] = useState(defaultProducts);
      const [productsLoading, setProductsLoading] = useState(true);
