@@ -1,8 +1,4 @@
- 
-
-
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;500;600;700&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;500;600;700&display=swap');
 
 :root {
   --night: #071426;
@@ -839,3 +835,21 @@ a { color: inherit; text-decoration: none; }
   .product-image-button { height: 255px; }
   .hero h1 { font-size: 34px; }
 }
+
+
+/* Readability pass: stronger contrast and clearer typography across the storefront. */
+.storefront { color: #f4f9ff; }
+.storefront .intro-strip { color: #e8fbff !important; }
+.storefront .intro-strip span { color: #e8fbff !important; text-shadow: 0 1px 10px rgba(24,217,208,.12); }
+.storefront .eyebrow { color: #48f2e7 !important; text-shadow: 0 0 14px rgba(24,217,208,.22); }
+.storefront .section-heading h2, .storefront .about-section h2, .storefront .product-card-info h3 { color: #f7fbff !important; text-shadow: 0 2px 18px rgba(0,0,0,.22); }
+.storefront .section-heading p, .storefront .product-card-info p, .storefront .about-section p { color: #c4d6e9 !important; }
+.storefront .product-card-info > strong { color: #43f2e6 !important; text-shadow: 0 0 14px rgba(24,217,208,.18); }
+.storefront .product-order-button { color: #f0fbff !important; }
+.storefront .footer p, .storefront .footer a:not(.brand-name), .storefront .footer-address { color: #c2d4e7 !important; }
+.storefront .footer small { color: #91a8c0 !important; }
+.storefront .order-form label { color: #e0edfa !important; }
+.storefront .order-form input, .storefront .order-form select, .storefront .order-form textarea { color: #f4f9ff !important; }
+.storefront .order-form input::placeholder, .storefront .order-form textarea::placeholder { color: #9eb3c9 !important; opacity: 1; }
+.storefront .product-card { border-color: rgba(126,190,235,.28); }
+.storefront .product-card-info { background: linear-gradient(180deg, rgba(12,31,52,.98), rgba(7,22,40,.99)); }
