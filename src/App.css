@@ -1005,3 +1005,48 @@ body::after { display: none !important; }
 .facebook-mark{background:#1877f2;color:#fff;font-family:Arial,sans-serif;font-size:19px}
 .phone-mark{background:rgba(24,217,208,.15);color:#5fe5df}
 .auth-text-button{border:0;background:none;color:#5fe5df;text-decoration:underline;cursor:pointer;padding:8px 0}
+
+
+/* Signed-in customer profile dashboard */
+.sidebar-account-link{display:flex!important;align-items:center;gap:10px!important;text-align:left}
+.sidebar-avatar,.sidebar-avatar-fallback{width:30px;height:30px;flex:0 0 30px;border-radius:50%;object-fit:cover}
+.sidebar-avatar-fallback{display:grid;place-items:center;background:linear-gradient(135deg,#168bd5,#18d9d0);color:#061629;font-weight:800}
+.sidebar-account-copy{display:grid;min-width:0;gap:3px}
+.sidebar-account-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.sidebar-account-copy small{color:#5fe5df;font-size:10px}
+.account-dashboard{width:min(100%,900px);margin:32px auto 70px}
+.account-welcome-card{display:flex;align-items:center;gap:24px;padding:clamp(24px,4vw,42px);border:1px solid rgba(120,210,230,.2);border-radius:24px;background:linear-gradient(125deg,rgba(12,38,62,.96),rgba(13,67,83,.88));box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.account-profile-avatar{width:104px;height:104px;flex:0 0 104px;overflow:hidden;border:3px solid rgba(95,229,223,.75);border-radius:50%;background:linear-gradient(135deg,#168bd5,#18d9d0);display:grid;place-items:center;color:#061629;font-size:42px;font-weight:800}
+.account-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.account-status{display:inline-flex;align-items:center;gap:8px;color:#74eee5;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.account-status i{width:7px;height:7px;border-radius:50%;background:#42e3a4;box-shadow:0 0 12px #42e3a4}
+.account-welcome-copy h2{margin:10px 0;color:#f1fbff;font-size:clamp(24px,3.5vw,36px)}
+.account-welcome-copy p{margin:0;color:rgba(234,246,255,.72);line-height:1.7}
+.account-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.account-info-card{display:flex;align-items:center;gap:15px;min-width:0;padding:20px;border:1px solid rgba(120,210,230,.16);border-radius:16px;background:rgba(10,28,48,.72)}
+.account-info-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(24,217,208,.12);color:#5fe5df;font-size:20px}
+.account-info-card div{display:grid;gap:6px;min-width:0}
+.account-info-card small{color:rgba(234,246,255,.5);font-size:9px;letter-spacing:1px}
+.account-info-card strong{overflow-wrap:anywhere;color:#eaf6ff;font-size:13px}
+.account-next-step{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;padding:26px;border:1px solid rgba(120,210,230,.16);border-radius:18px;background:rgba(10,28,48,.5)}
+.account-next-step h3{margin:8px 0;color:#eaf6ff;font-size:20px}
+.account-next-step p{margin:0;color:rgba(234,246,255,.65);font-size:13px;line-height:1.6}
+.account-next-step .primary-button{white-space:nowrap}
+.account-logout{display:block;margin:22px 0 0 auto}
+@media(max-width:640px){.account-welcome-card{align-items:flex-start;gap:16px;flex-direction:column}.account-profile-avatar{width:82px;height:82px;flex-basis:82px}.account-info-grid{grid-template-columns:1fr}.account-next-step{align-items:flex-start;flex-direction:column}.account-next-step .primary-button{width:100%}}
+
+
+/* Full-bleed storefront, language selector and customer profile */
+html,body,#root{width:100%;min-width:320px;margin:0;background:#071426!important}
+.storefront{width:100%;min-height:100vh;background:#071426!important}
+.site-content{width:calc(100% - 258px);max-width:none;margin-left:258px;background:#071426!important}
+.page-shell,.page-order,.order-section{background-color:#071426!important}
+.order-section{width:100%;max-width:none;margin:0;min-height:100vh;background-image:radial-gradient(ellipse at 18% 25%,rgba(36,123,255,.13),transparent 35%),radial-gradient(ellipse at 78% 18%,rgba(24,217,208,.07),transparent 34%),linear-gradient(135deg,#071426,#0a1d34)!important}
+.order-intro{color:#eaf6ff}
+.store-topbar{position:sticky;top:0;z-index:90;min-height:64px;width:100%;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:10px clamp(18px,4vw,58px);background:rgba(4,14,27,.82);border-bottom:1px solid rgba(135,184,224,.13);backdrop-filter:blur(16px)}
+.language-picker{display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid rgba(135,184,224,.2);border-radius:999px;color:#7eece5}.language-picker select{border:0;outline:0;background:transparent;color:#eaf6ff;padding:9px 2px;font-size:11px;font-weight:800}.language-picker option{background:#0b1d35;color:#fff}
+.top-login-button,.top-profile-button{min-height:40px;display:flex;align-items:center;gap:10px;padding:6px 15px;border:1px solid rgba(24,217,208,.4);border-radius:999px;background:rgba(24,217,208,.08);color:#eaf6ff;font-size:11px;font-weight:800}.top-login-button:hover,.top-profile-button:hover{background:rgba(24,217,208,.16)}
+.top-profile-button img,.top-profile-fallback{width:29px;height:29px;border-radius:50%;object-fit:cover}.top-profile-fallback{display:grid;place-items:center;background:linear-gradient(135deg,#168bd5,#18d9d0);color:#061629}.top-profile-button span:not(.top-profile-fallback){max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-profile-wrap{position:relative}.top-profile-menu{position:absolute;right:0;top:calc(100% + 9px);min-width:170px;padding:7px;border:1px solid var(--line);border-radius:14px;background:#0b1d35;box-shadow:var(--shadow)}.top-profile-menu button{width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#eaf6ff;text-align:left;font-size:12px}.top-profile-menu button:hover{background:rgba(24,217,208,.1);color:var(--teal)}
+.account-profile-form,.account-orders-placeholder{margin-top:18px;padding:clamp(20px,3vw,30px);border:1px solid rgba(120,210,230,.16);border-radius:18px;background:rgba(10,28,48,.72)}.account-profile-form{display:grid;gap:13px}.account-profile-form h3,.account-orders-placeholder h3{margin:0 0 8px;color:#eaf6ff;font-size:20px}.account-profile-form label{display:grid;gap:8px;color:#b8cde1;font-size:12px}.account-profile-form input,.account-profile-form textarea{width:100%;min-height:46px;padding:12px 14px;border:1px solid rgba(150,210,225,.22);border-radius:11px;background:rgba(3,15,29,.72);color:#f4fbff;outline:none}.account-profile-form textarea{resize:vertical}.account-orders-placeholder p{color:rgba(234,246,255,.65);font-size:13px;line-height:1.8}
+@media(max-width:1050px){.site-content{width:calc(100% - 225px);margin-left:225px}}
+@media(max-width:760px){.site-content{width:100%;margin-left:0}.store-topbar{min-height:56px;padding:8px 14px}.top-profile-button span:not(.top-profile-fallback){max-width:105px}.order-section{grid-template-columns:1fr;padding:58px 18px!important;gap:24px}.order-intro{position:static;padding:0}.order-form{width:100%;padding:22px 17px}}

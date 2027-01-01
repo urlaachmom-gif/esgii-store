@@ -104,6 +104,22 @@
   
     const isAdmin = session?.user?.id === ADMIN_UID;
     const [activePage, setActivePage] = useState('home');
+  const [language, setLanguage] = useState(() => localStorage.getItem('emee-language') || 'mn');
+  const [profileName, setProfileName] = useState('');
+  const [profilePhone, setProfilePhone] = useState('');
+  const [profileAddress, setProfileAddress] = useState('');
+  const [profileNotice, setProfileNotice] = useState('');
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const translations = {
+    mn:{home:'Нүүр хуудас',products:'Бидний бүтээл',order:'Захиалга',about:'Бидний тухай',news:'Мэдээ, мэдээлэл',contact:'Холбоо барих',account:'Миний булан',login:'Нэвтрэх / Бүртгүүлэх',hero:'Монголын өв соёл,',hero2:'орчин үеийн мэдрэмж.',loginTitle:'Хэрэглэгчийн нэвтрэх хэсэг',email:'Имэйл хаяг',password:'Нууц үг',signIn:'Нэвтрэх',logout:'Гарах',loggedIn:'Та системд амжилттай нэвтэрлээ.',myInfo:'Миний мэдээлэл',myOrders:'Миний захиалгууд',name:'Таны нэр',phone:'Утасны дугаар',address:'Хүргэлтийн хаяг',save:'Мэдээлэл хадгалах',historyNote:'Захиалгын түүхийг харуулахын тулд захиалгыг хэрэглэгчийн бүртгэлтэй холбох өгөгдлийн сангийн шинэчлэл шаардлагатай.'},
+    en:{home:'Home',products:'Our Collection',order:'Order',about:'About Us',news:'News',contact:'Contact',account:'My Account',login:'Sign In / Register',hero:'Mongolian heritage,',hero2:'a modern feeling.',loginTitle:'Customer Sign In',email:'Email address',password:'Password',signIn:'Sign In',logout:'Sign Out',loggedIn:'You are successfully signed in.',myInfo:'My Information',myOrders:'My Orders',name:'Your name',phone:'Phone number',address:'Delivery address',save:'Save information',historyNote:'Order history requires a database update to link orders to customer accounts.'},
+    ru:{home:'Главная',products:'Наши изделия',order:'Заказ',about:'О нас',news:'Новости',contact:'Контакты',account:'Мой кабинет',login:'Войти / Регистрация',hero:'Монгольское наследие,',hero2:'современное ощущение.',loginTitle:'Вход клиента',email:'Электронная почта',password:'Пароль',signIn:'Войти',logout:'Выйти',loggedIn:'Вы успешно вошли в систему.',myInfo:'Мои данные',myOrders:'Мои заказы',name:'Ваше имя',phone:'Номер телефона',address:'Адрес доставки',save:'Сохранить данные',historyNote:'Для истории заказов необходимо связать заказы с аккаунтами клиентов в базе данных.'},
+    zh:{home:'首页',products:'我们的作品',order:'订购',about:'关于我们',news:'新闻资讯',contact:'联系我们',account:'个人中心',login:'登录 / 注册',hero:'蒙古文化传承，',hero2:'现代生活美学。',loginTitle:'用户登录',email:'电子邮箱',password:'密码',signIn:'登录',logout:'退出登录',loggedIn:'您已成功登录。',myInfo:'我的信息',myOrders:'我的订单',name:'姓名',phone:'电话号码',address:'收货地址',save:'保存信息',historyNote:'订单历史需要先在数据库中将订单与客户账户关联。'}
+  };
+  const t = (key) => translations[language]?.[key] || translations.mn[key] || key;
+  function changeLanguage(next) { setLanguage(next); localStorage.setItem('emee-language', next); }
+
   
     const activeProducts = useMemo(
       () => products.filter((product) => product.active !== false),
@@ -130,6 +146,14 @@
       return () => listener.subscription.unsubscribe();
     }, []);
   
+    useEffect(() => {
+      if (!session?.user) return;
+      const meta = session.user.user_metadata || {};
+      setProfileName(meta.full_name || meta.name || '');
+      setProfilePhone(meta.phone || session.user.phone || '');
+      setProfileAddress(meta.address || '');
+    }, [session?.user?.id]);
+
     useEffect(() => {
       if (isAdmin) {
         loadOrders();
@@ -330,6 +354,15 @@
     if (error) setLoginError('Код буруу эсвэл хугацаа дууссан байна: ' + error.message);
     else setAuthNotice('Утасны дугаараар амжилттай нэвтэрлээ.');
     setAuthBusy(false);
+  }
+
+  async function saveCustomerProfile(event) {
+    event.preventDefault();
+    if (!session?.user) return;
+    setProfileSaving(true); setProfileNotice('');
+    const { error } = await supabase.auth.updateUser({ data: { full_name: profileName.trim(), phone: profilePhone.trim(), address: profileAddress.trim() } });
+    setProfileNotice(error ? 'Хадгалахад алдаа гарлаа: ' + error.message : 'Мэдээлэл амжилттай хадгалагдлаа.');
+    setProfileSaving(false);
   }
 
   async function handleLogout() {
@@ -993,12 +1026,12 @@
           </a>
           <div className="sidebar-label">ҮНДСЭН ЦЭС</div>
           <nav className="sidebar-nav" aria-label="Үндсэн цэс">
-            <button className={`sidebar-link ${activePage === 'home' ? 'active' : ''}`} onClick={() => setActivePage('home')}><span>⌂</span> Нүүр хуудас</button>
-            <button className={`sidebar-link ${activePage === 'products' ? 'active' : ''}`} onClick={() => setActivePage('products')}><span>✧</span> Бидний бүтээл</button>
-            <button className={`sidebar-link ${activePage === 'order' ? 'active' : ''}`} onClick={() => setActivePage('order')}><span>▣</span> Захиалга</button>
-            <button className={`sidebar-link ${activePage === 'about' ? 'active' : ''}`} onClick={() => setActivePage('about')}><span>◈</span> Бидний тухай</button>
-            <button className={`sidebar-link ${activePage === 'news' ? 'active' : ''}`} onClick={() => setActivePage('news')}><span>▤</span> Мэдээ, мэдээлэл</button>
-            <button className={`sidebar-link ${activePage === 'contact' ? 'active' : ''}`} onClick={() => setActivePage('contact')}><span>⌖</span> Холбоо барих</button>
+            <button className={`sidebar-link ${activePage === 'home' ? 'active' : ''}`} onClick={() => setActivePage('home')}><span>⌂</span> {t('home')}</button>
+            <button className={`sidebar-link ${activePage === 'products' ? 'active' : ''}`} onClick={() => setActivePage('products')}><span>✧</span> {t('products')}</button>
+            <button className={`sidebar-link ${activePage === 'order' ? 'active' : ''}`} onClick={() => setActivePage('order')}><span>▣</span> {t('order')}</button>
+            <button className={`sidebar-link ${activePage === 'about' ? 'active' : ''}`} onClick={() => setActivePage('about')}><span>◈</span> {t('about')}</button>
+            <button className={`sidebar-link ${activePage === 'news' ? 'active' : ''}`} onClick={() => setActivePage('news')}><span>▤</span> {t('news')}</button>
+            <button className={`sidebar-link ${activePage === 'contact' ? 'active' : ''}`} onClick={() => setActivePage('contact')}><span>⌖</span> {t('contact')}</button>
           </nav>
           <div className="sidebar-bottom">
             <div className="sidebar-label">ХЭРЭГЛЭГЧ</div>
@@ -1009,6 +1042,10 @@
           <div className="sidebar-footnote">© {new Date().getFullYear()} EMEEGIINUGLAASH<br/>Монгол урлал • Сэтгэл шингэсэн бүтээл</div>
         </aside>
         <div className="site-content">
+          <header className="store-topbar">
+            <label className="language-picker"><span>◎</span><select value={language} onChange={(e) => changeLanguage(e.target.value)} aria-label="Language"><option value="mn">MN</option><option value="en">EN</option><option value="ru">RU</option><option value="zh">中文</option></select></label>
+            {session ? <div className="top-profile-wrap"><button className="top-profile-button" onClick={() => setShowProfileMenu(v => !v)}>{session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture ? <img src={session.user.user_metadata.avatar_url || session.user.user_metadata.picture} alt=""/> : <span className="top-profile-fallback">{(profileName || session.user.email || 'U').slice(0,1).toUpperCase()}</span>}<span>{profileName || session.user.user_metadata?.full_name || session.user.email}</span><b>⌄</b></button>{showProfileMenu && <div className="top-profile-menu"><button onClick={() => {setActivePage('account');setShowProfileMenu(false);}}>{t('account')}</button><button onClick={handleLogout}>{t('logout')}</button></div>}</div> : <button className="top-login-button" onClick={() => {setActivePage('account');setAuthMode('login');}}>{t('login')}</button>}
+          </header>
           <div className="mobile-topbar">
             <a href="#home" className="brand-name" onClick={(e) => { e.preventDefault(); setActivePage('home'); }}>EMEEGIINUGLAASH<span>.</span></a>
             <button className="nav-order" onClick={() => setActivePage('products')}>Бүтээл үзэх</button>
@@ -1018,7 +1055,7 @@
               <section className="hero hero-home-only">
                 <div className="hero-content">
                   <span className="eyebrow">{siteSettings.heroEyebrow}</span>
-                  <h1>Монголын өв соёл,<br /><em>орчин үеийн мэдрэмж.</em></h1>
+                  <h1>{t('hero')}<br /><em>{t('hero2')}</em></h1>
                 </div>
                 <div className="hero-image hero-home-image">
                   <img src={siteSettings.heroImage || product1} alt="Монголын өв соёл, эсгий урлал" />
@@ -1239,7 +1276,7 @@
                 <span className="eyebrow">YOUR ACCOUNT</span>
                 {!session ? (
                   <div className="auth-card">
-                    <h2>{authMode === 'register' ? 'Шинээр бүртгүүлэх' : authMode === 'reset' ? 'Нууц үг сэргээх' : authMode === 'phone' ? 'Утасны дугаараар нэвтрэх' : 'Хэрэглэгчийн нэвтрэх хэсэг'}</h2>
+                    <h2>{authMode === 'register' ? 'Шинээр бүртгүүлэх' : authMode === 'reset' ? 'Нууц үг сэргээх' : authMode === 'phone' ? 'Утасны дугаараар нэвтрэх' : t('loginTitle')}</h2>
                     <p>{authMode === 'register' ? 'Өөрийн бүртгэлээ үүсгэн захиалгаа хялбар удирдаарай.' : authMode === 'reset' ? 'Бүртгэлтэй имэйл хаягаа оруулна уу.' : authMode === 'phone' ? 'Утасны дугаарт тань SMS-ээр ирсэн кодоор нэвтэрнэ.' : 'Бүртгэлээрээ нэвтэрч өөрийн буланд орно уу.'}</p>
                     {authMode === 'phone' ? (
                       <form onSubmit={phoneOtpSent ? handleVerifyPhoneOtp : handleSendPhoneOtp}>
@@ -1253,8 +1290,8 @@
                     ) : (
                       <form onSubmit={authMode === 'register' ? handleRegister : authMode === 'reset' ? handlePasswordReset : handleLogin}>
                         {authMode === 'register' && <label>Таны нэр<input value={authName} onChange={(e) => setAuthName(e.target.value)} placeholder="Нэрээ оруулна уу" required /></label>}
-                        <label>Имэйл хаяг<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" required /></label>
-                        {authMode !== 'reset' && <label>Нууц үг<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} placeholder="6-аас дээш тэмдэгт" required /></label>}
+                        <label>{t("email")}<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" required /></label>
+                        {authMode !== 'reset' && <label>{t("password")}<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} placeholder="6-аас дээш тэмдэгт" required /></label>}
                         {loginError && <p className="error-message">{loginError}</p>}
                         {authNotice && <p className="auth-notice">{authNotice}</p>}
                         <button className="primary-button" type="submit" disabled={authBusy}>{authBusy ? 'Түр хүлээнэ үү...' : authMode === 'register' ? 'Бүртгүүлэх' : authMode === 'reset' ? 'Сэргээх холбоос авах' : 'Нэвтрэх'}</button>
@@ -1279,16 +1316,10 @@
                     </div>
                   </div>
                 ) : (
-                  <div className="auth-card">
-                    <h2>Тавтай морил, {session.user.user_metadata?.full_name || session.user.email}.</h2>
-                    <p>Та системд амжилттай нэвтэрлээ.</p>
-                    <form onSubmit={handlePasswordUpdate}>
-                      <label>Шинэ нууц үг<input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} minLength={6} placeholder="Шинэ нууц үг (6-аас дээш)" required /></label>
-                      {loginError && <p className="error-message">{loginError}</p>}
-                      {authNotice && <p className="auth-notice">{authNotice}</p>}
-                      <button className="primary-button" type="submit" disabled={authBusy}>Нууц үг шинэчлэх</button>
-                    </form>
-                    <button className="auth-logout" onClick={handleLogout}>Бүртгэлээс гарах</button>
+                  <div className="account-dashboard">
+                    <div className="account-welcome-card"><div className="account-profile-avatar">{session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture ? <img src={session.user.user_metadata.avatar_url || session.user.user_metadata.picture} alt="Profile"/> : (profileName || session.user.email || 'U').slice(0,1).toUpperCase()}</div><div className="account-welcome-copy"><span className="account-status"><i/> SIGNED IN</span><h2>Тавтай морил, {profileName || session.user.user_metadata?.full_name || session.user.email}.</h2><p>{t('loggedIn')} · {session.user.email}</p></div></div>
+                    <form className="account-profile-form" onSubmit={saveCustomerProfile}><h3>{t('myInfo')}</h3><label>{t('name')}<input value={profileName} onChange={e=>setProfileName(e.target.value)}/></label><label>{t('phone')}<input value={profilePhone} onChange={e=>setProfilePhone(e.target.value)} placeholder="+976"/></label><label>{t('address')}<textarea rows="3" value={profileAddress} onChange={e=>setProfileAddress(e.target.value)}/></label>{profileNotice && <p className="auth-notice">{profileNotice}</p>}<button className="primary-button" type="submit" disabled={profileSaving}>{profileSaving?'...':t('save')}</button></form>
+                    <section className="account-orders-placeholder"><h3>{t('myOrders')}</h3><p>{t('historyNote')}</p></section><button className="auth-logout account-logout" onClick={handleLogout}>{t('logout')}</button>
                   </div>
                 )}
               </section>
