@@ -72,6 +72,15 @@
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loginError, setLoginError] = useState('');
+  const [authMode, setAuthMode] = useState('login');
+  const [authName, setAuthName] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [authPhone, setAuthPhone] = useState('+976');
+  const [phoneOtp, setPhoneOtp] = useState('');
+  const [phoneOtpSent, setPhoneOtpSent] = useState(false);
+
   
     const [adminTab, setAdminTab] = useState('orders');
     const [orders, setOrders] = useState([]);
@@ -111,8 +120,9 @@
       });
   
       const { data: listener } = supabase.auth.onAuthStateChange(
-        (_event, newSession) => {
+        (event, newSession) => {
           setSession(newSession);
+          if (event === 'PASSWORD_RECOVERY') setActivePage('account');
           setAuthLoading(false);
         }
       );
@@ -228,7 +238,101 @@
       }
     }
   
-    async function handleLogout() {
+    async function handleRegister(event) {
+    event.preventDefault();
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: authName }, emailRedirectTo: window.location.origin },
+    });
+    if (error) setLoginError('Бүртгэл үүсгэхэд алдаа гарлаа: ' + error.message);
+    else if (data.session) {
+      setSession(data.session);
+      setAuthNotice('Бүртгэл амжилттай үүслээ.');
+    } else {
+      setAuthNotice('Бүртгэл үүслээ. Имэйл хаяг руу илгээсэн баталгаажуулах холбоос дээр дарна уу.');
+    }
+    setAuthBusy(false);
+  }
+
+  async function handlePasswordReset(event) {
+    event.preventDefault();
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/`,
+    });
+    if (error) setLoginError('Сэргээх холбоос илгээж чадсангүй: ' + error.message);
+    else setAuthNotice('Нууц үг сэргээх холбоосыг таны имэйл рүү илгээлээ.');
+    setAuthBusy(false);
+  }
+
+  async function handlePasswordUpdate(event) {
+    event.preventDefault();
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) setLoginError('Нууц үг шинэчлэхэд алдаа гарлаа: ' + error.message);
+    else {
+      setAuthNotice('Нууц үг амжилттай шинэчлэгдлээ.');
+      setNewPassword('');
+    }
+    setAuthBusy(false);
+  }
+
+
+  async function handleSocialLogin(provider) {
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: `${window.location.origin}/` },
+    });
+    if (error) {
+      setLoginError(`${provider === 'google' ? 'Google' : 'Facebook'}-ээр нэвтрэхэд алдаа гарлаа: ` + error.message);
+      setAuthBusy(false);
+    }
+  }
+
+  async function handleSendPhoneOtp(event) {
+    event.preventDefault();
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const normalizedPhone = authPhone.replace(/[\s()-]/g, '');
+    const { error } = await supabase.auth.signInWithOtp({ phone: normalizedPhone });
+    if (error) {
+      setLoginError('SMS код илгээж чадсангүй: ' + error.message);
+    } else {
+      setPhoneOtpSent(true);
+      setAuthNotice('Таны утсанд 6 оронтой баталгаажуулах код илгээлээ.');
+    }
+    setAuthBusy(false);
+  }
+
+  async function handleVerifyPhoneOtp(event) {
+    event.preventDefault();
+    setLoginError('');
+    setAuthNotice('');
+    setAuthBusy(true);
+    const normalizedPhone = authPhone.replace(/[\s()-]/g, '');
+    const { error } = await supabase.auth.verifyOtp({
+      phone: normalizedPhone,
+      token: phoneOtp.trim(),
+      type: 'sms',
+    });
+    if (error) setLoginError('Код буруу эсвэл хугацаа дууссан байна: ' + error.message);
+    else setAuthNotice('Утасны дугаараар амжилттай нэвтэрлээ.');
+    setAuthBusy(false);
+  }
+
+  async function handleLogout() {
       await supabase.auth.signOut();
       setSession(null);
       window.location.href = '/';
@@ -1131,13 +1235,63 @@
               </div>
             )}
             {activePage === 'account' && (
-              <div className="standalone-page">          <section className="account-intro-section" id="my-account">
-            <span className="eyebrow">YOUR ACCOUNT</span>
-            <h2>Тавтай морилно уу.</h2>
-            <p>Захиалга болон хэрэглэгчийн хувийн булангийн нэвтрэлт, бүртгэлийг дараагийн шатанд идэвхжүүлнэ. Одоогоор бүтээгдэхүүнээ сонгон захиалгаа шууд илгээх боломжтой.</p>
-            <a href="#products" className="primary-button">Бүтээлүүд үзэх</a>
-          </section>
-              </div>
+              <section className="account-page standalone-page" id="my-account">
+                <span className="eyebrow">YOUR ACCOUNT</span>
+                {!session ? (
+                  <div className="auth-card">
+                    <h2>{authMode === 'register' ? 'Шинээр бүртгүүлэх' : authMode === 'reset' ? 'Нууц үг сэргээх' : authMode === 'phone' ? 'Утасны дугаараар нэвтрэх' : 'Хэрэглэгчийн нэвтрэх хэсэг'}</h2>
+                    <p>{authMode === 'register' ? 'Өөрийн бүртгэлээ үүсгэн захиалгаа хялбар удирдаарай.' : authMode === 'reset' ? 'Бүртгэлтэй имэйл хаягаа оруулна уу.' : authMode === 'phone' ? 'Утасны дугаарт тань SMS-ээр ирсэн кодоор нэвтэрнэ.' : 'Бүртгэлээрээ нэвтэрч өөрийн буланд орно уу.'}</p>
+                    {authMode === 'phone' ? (
+                      <form onSubmit={phoneOtpSent ? handleVerifyPhoneOtp : handleSendPhoneOtp}>
+                        <label>Утасны дугаар<input type="tel" value={authPhone} onChange={(e) => setAuthPhone(e.target.value)} placeholder="+97699112233" required /></label>
+                        {phoneOtpSent && <label>SMS код<input inputMode="numeric" autoComplete="one-time-code" value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value)} placeholder="6 оронтой код" maxLength={6} required /></label>}
+                        {loginError && <p className="error-message">{loginError}</p>}
+                        {authNotice && <p className="auth-notice">{authNotice}</p>}
+                        <button className="primary-button" type="submit" disabled={authBusy}>{authBusy ? 'Түр хүлээнэ үү...' : phoneOtpSent ? 'Код баталгаажуулах' : 'SMS код авах'}</button>
+                        {phoneOtpSent && <button type="button" className="auth-text-button" onClick={() => { setPhoneOtpSent(false); setPhoneOtp(''); setAuthNotice(''); }}>Өөр дугаар оруулах</button>}
+                      </form>
+                    ) : (
+                      <form onSubmit={authMode === 'register' ? handleRegister : authMode === 'reset' ? handlePasswordReset : handleLogin}>
+                        {authMode === 'register' && <label>Таны нэр<input value={authName} onChange={(e) => setAuthName(e.target.value)} placeholder="Нэрээ оруулна уу" required /></label>}
+                        <label>Имэйл хаяг<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" required /></label>
+                        {authMode !== 'reset' && <label>Нууц үг<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} placeholder="6-аас дээш тэмдэгт" required /></label>}
+                        {loginError && <p className="error-message">{loginError}</p>}
+                        {authNotice && <p className="auth-notice">{authNotice}</p>}
+                        <button className="primary-button" type="submit" disabled={authBusy}>{authBusy ? 'Түр хүлээнэ үү...' : authMode === 'register' ? 'Бүртгүүлэх' : authMode === 'reset' ? 'Сэргээх холбоос авах' : 'Нэвтрэх'}</button>
+                      </form>
+                    )}
+                    {authMode === 'login' && (
+                      <>
+                        <div className="auth-divider"><span>эсвэл</span></div>
+                        <div className="auth-social-buttons">
+                          <button type="button" onClick={() => handleSocialLogin('google')} disabled={authBusy}><span className="social-mark google-mark">G</span> Google-ээр нэвтрэх</button>
+                          <button type="button" onClick={() => handleSocialLogin('facebook')} disabled={authBusy}><span className="social-mark facebook-mark">f</span> Facebook-ээр нэвтрэх</button>
+                          <button type="button" onClick={() => { setAuthMode('phone'); setLoginError(''); setAuthNotice(''); setPhoneOtpSent(false); }} disabled={authBusy}><span className="social-mark phone-mark">☎</span> Утасны дугаараар нэвтрэх</button>
+                        </div>
+                      </>
+                    )}
+                    <div className="auth-switches">
+                      {authMode !== 'login' && <button type="button" onClick={() => { setAuthMode('login'); setLoginError(''); setAuthNotice(''); setPhoneOtpSent(false); setPhoneOtp(''); }}>Нэвтрэх хэсэг рүү буцах</button>}
+                      {authMode === 'login' && <>
+                        <button type="button" onClick={() => { setAuthMode('register'); setLoginError(''); setAuthNotice(''); }}>Шинээр бүртгүүлэх</button>
+                        <button type="button" onClick={() => { setAuthMode('reset'); setLoginError(''); setAuthNotice(''); }}>Нууц үгээ мартсан уу?</button>
+                      </>}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="auth-card">
+                    <h2>Тавтай морил, {session.user.user_metadata?.full_name || session.user.email}.</h2>
+                    <p>Та системд амжилттай нэвтэрлээ.</p>
+                    <form onSubmit={handlePasswordUpdate}>
+                      <label>Шинэ нууц үг<input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} minLength={6} placeholder="Шинэ нууц үг (6-аас дээш)" required /></label>
+                      {loginError && <p className="error-message">{loginError}</p>}
+                      {authNotice && <p className="auth-notice">{authNotice}</p>}
+                      <button className="primary-button" type="submit" disabled={authBusy}>Нууц үг шинэчлэх</button>
+                    </form>
+                    <button className="auth-logout" onClick={handleLogout}>Бүртгэлээс гарах</button>
+                  </div>
+                )}
+              </section>
             )}
             {activePage === 'contact' && (
               <section className="contact-page standalone-page" id="contact">

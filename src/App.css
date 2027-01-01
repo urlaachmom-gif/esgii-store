@@ -977,3 +977,31 @@ body::after { display: none !important; }
   .hero-home-only .hero-content h1 { margin: 0 0 8px; font-size: clamp(34px, 9vw, 52px); }
   .hero-home-image { height: 48vh; min-height: 260px; }
 }
+
+
+/* Customer authentication */
+.auth-card{width:min(100%,560px);margin:34px auto 70px;padding:clamp(24px,4vw,42px);border:1px solid rgba(120,210,230,.2);border-radius:24px;background:rgba(10,28,48,.78);box-shadow:0 24px 70px rgba(0,0,0,.24);backdrop-filter:blur(18px)}
+.auth-card h2{margin:0 0 12px;color:var(--text-color,#eaf6ff);font-size:clamp(26px,4vw,38px)}
+.auth-card>p{color:rgba(234,246,255,.72);line-height:1.7;margin-bottom:26px}
+.auth-card form{display:grid;gap:18px}
+.auth-card label{display:grid;gap:8px;color:rgba(234,246,255,.86);font-size:14px}
+.auth-card input{width:100%;min-height:50px;padding:13px 15px;border:1px solid rgba(150,210,225,.25);border-radius:12px;background:rgba(3,15,29,.72);color:#f4fbff;outline:none}
+.auth-card input:focus{border-color:#18d9d0;box-shadow:0 0 0 3px rgba(24,217,208,.12)}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+.auth-switches{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px}
+.auth-switches button,.auth-logout{border:0;background:none;color:#5fe5df;text-decoration:underline;cursor:pointer;padding:5px 0}
+.auth-notice{padding:12px 14px;border-radius:10px;background:rgba(24,217,208,.1);color:#8ff5e9;line-height:1.5}
+.auth-logout{margin-top:20px}
+
+
+/* Customer authentication: social providers and SMS OTP */
+.auth-divider{display:flex;align-items:center;gap:14px;margin:24px 0 16px;color:rgba(234,246,255,.48);font-size:12px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:rgba(150,210,225,.18)}
+.auth-social-buttons{display:grid;gap:10px}
+.auth-social-buttons button{display:flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:10px 16px;border:1px solid rgba(150,210,225,.22);border-radius:12px;background:rgba(255,255,255,.045);color:#eaf6ff;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.auth-social-buttons button:hover{background:rgba(24,217,208,.09);border-color:rgba(24,217,208,.5);transform:translateY(-1px)}
+.auth-social-buttons button:disabled{opacity:.55;cursor:wait;transform:none}
+.social-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-weight:800;background:#fff;color:#4285f4}
+.facebook-mark{background:#1877f2;color:#fff;font-family:Arial,sans-serif;font-size:19px}
+.phone-mark{background:rgba(24,217,208,.15);color:#5fe5df}
+.auth-text-button{border:0;background:none;color:#5fe5df;text-decoration:underline;cursor:pointer;padding:8px 0}
