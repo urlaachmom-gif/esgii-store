@@ -94,6 +94,7 @@
     const [savingProduct, setSavingProduct] = useState(false);
   
     const isAdmin = session?.user?.id === ADMIN_UID;
+    const [activePage, setActivePage] = useState('home');
   
     const activeProducts = useMemo(
       () => products.filter((product) => product.active !== false),
@@ -239,13 +240,7 @@
       setSelectedColor('');
       setQuantity(1);
       setOrderMessage('');
-  
-      setTimeout(() => {
-        document.getElementById('order-section')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }, 100);
+      setActivePage('order');
     }
   
     async function submitOrder(event) {
@@ -887,54 +882,47 @@
   
     return (
       <div className="storefront" style={{ backgroundColor: siteSettings.backgroundColor, color: siteSettings.textColor, '--site-accent': siteSettings.accentColor }}>
-        <style>{`.storefront { background: ${siteSettings.backgroundColor} !important; color: ${siteSettings.textColor} !important; } .storefront main > section { color: ${siteSettings.textColor}; } .storefront .primary-button, .storefront .nav-order, .storefront .product-order-button { background-color: ${siteSettings.accentColor}; border-color: ${siteSettings.accentColor}; } .storefront .hero, .storefront .intro-strip, .storefront .products-section, .storefront .order-section, .storefront .about-section, .storefront .footer { background-color: transparent; color: ${siteSettings.textColor}; }`}</style>
         <aside className="site-sidebar">
-          <a href="#home" className="sidebar-brand">
+          <a href="#home" className="sidebar-brand" onClick={(e) => { e.preventDefault(); setActivePage('home'); }}>
             <span className="sidebar-mark">Э</span>
             <span className="sidebar-brand-copy">EMEEGIINUGLAASH<small>MONGOLIAN FELT CRAFT</small></span>
           </a>
           <div className="sidebar-label">ҮНДСЭН ЦЭС</div>
           <nav className="sidebar-nav" aria-label="Үндсэн цэс">
-            <a className="sidebar-link active" href="#home"><span>⌂</span> Нүүр хуудас</a>
-            <a className="sidebar-link" href="#products"><span>✧</span> Бүтээгдэхүүн</a>
-            <a className="sidebar-link" href="#about"><span>◈</span> Бидний тухай</a>
-            <a className="sidebar-link" href="#news"><span>▤</span> Мэдээ, мэдээлэл</a>
-            <a className="sidebar-link" href="#contact"><span>⌖</span> Холбоо барих</a>
+            <button className={`sidebar-link ${activePage === 'home' ? 'active' : ''}`} onClick={() => setActivePage('home')}><span>⌂</span> Нүүр хуудас</button>
+            <button className={`sidebar-link ${activePage === 'products' ? 'active' : ''}`} onClick={() => setActivePage('products')}><span>✧</span> Бидний бүтээл</button>
+            <button className={`sidebar-link ${activePage === 'order' ? 'active' : ''}`} onClick={() => setActivePage('order')}><span>▣</span> Захиалга</button>
+            <button className={`sidebar-link ${activePage === 'about' ? 'active' : ''}`} onClick={() => setActivePage('about')}><span>◈</span> Бидний тухай</button>
+            <button className={`sidebar-link ${activePage === 'news' ? 'active' : ''}`} onClick={() => setActivePage('news')}><span>▤</span> Мэдээ, мэдээлэл</button>
+            <button className={`sidebar-link ${activePage === 'contact' ? 'active' : ''}`} onClick={() => setActivePage('contact')}><span>⌖</span> Холбоо барих</button>
           </nav>
           <div className="sidebar-bottom">
             <div className="sidebar-label">ХЭРЭГЛЭГЧ</div>
-            <a className="sidebar-link" href="#my-account"><span>◉</span> Миний булан</a>
-            <a className="sidebar-link sidebar-login" href="#my-account"><span>↗</span> Нэвтрэх / Бүртгүүлэх</a>
+            <button className={`sidebar-link ${activePage === 'account' ? 'active' : ''}`} onClick={() => setActivePage('account')}><span>◉</span> Миний булан</button>
+            <button className="sidebar-link sidebar-login" onClick={() => setActivePage('account')}><span>↗</span> Нэвтрэх / Бүртгүүлэх</button>
             <a className="sidebar-admin" href="/admin">Админ удирдлага <span>↗</span></a>
           </div>
           <div className="sidebar-footnote">© {new Date().getFullYear()} EMEEGIINUGLAASH<br/>Монгол урлал • Сэтгэл шингэсэн бүтээл</div>
         </aside>
         <div className="site-content">
-        <div className="mobile-topbar">
-          <a href="#home" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
-          <a className="nav-order" href="#products">Захиалах</a>
-        </div>
-        <main id="home">
-          <section className="hero">
-            <div className="hero-content">
-              <span className="eyebrow">{siteSettings.heroEyebrow}</span>
-             <h1>{siteSettings.heroTitle}<br /><em>{siteSettings.heroTitleEmphasis}</em></h1>
-             <p>{siteSettings.heroDescription}</p>
-             <a href="#products" className="primary-button">{siteSettings.heroButton}</a>
-            </div>
-            <div className="hero-image">
-              <img src={siteSettings.heroImage || product1} alt="Монгол эсгий урлал" />
-              <span>HANDMADE IN MONGOLIA</span>
-            </div>
-          </section>
-  
-          <section className="intro-strip">
-            <span>Байгалийн материал</span>
-            <span>Монгол ур хийц</span>
-            <span>Гар урлал</span>
-            <span>Сэтгэл шингэсэн бүтээл</span>
-          </section>
-  
+          <div className="mobile-topbar">
+            <a href="#home" className="brand-name" onClick={(e) => { e.preventDefault(); setActivePage('home'); }}>EMEEGIINUGLAASH<span>.</span></a>
+            <button className="nav-order" onClick={() => setActivePage('products')}>Бүтээл үзэх</button>
+          </div>
+          <main id="home" className={`page-shell page-${activePage}`}>
+            {activePage === 'home' && (
+              <section className="hero hero-home-only">
+                <div className="hero-content">
+                  <span className="eyebrow">{siteSettings.heroEyebrow}</span>
+                  <h1>Монголын өв соёл,<br /><em>орчин үеийн мэдрэмж.</em></h1>
+                </div>
+                <div className="hero-image hero-home-image">
+                  <img src={siteSettings.heroImage || product1} alt="Монголын өв соёл, эсгий урлал" />
+                  <span>EMEEGIINUGLAASH · MONGOLIA</span>
+                </div>
+              </section>
+            )}
+            {activePage === 'products' && (
           <section className="products-section" id="products">
             <div className="section-heading">
               <span className="eyebrow">{siteSettings.productsEyebrow || DEFAULT_SITE_SETTINGS.productsEyebrow}</span>
@@ -983,6 +971,8 @@
             )}
           </section>
   
+            )}
+            {activePage === 'order' && (
           <section className="order-section" id="order-section">
             <div className="order-intro">
               <span className="eyebrow">PERSONAL ORDER</span>
@@ -1120,42 +1110,51 @@
             </form>
           </section>
   
-          <section className="about-section" id="about">
+            )}
+            {activePage === 'about' && (
+              <div className="standalone-page">          <section className="about-section" id="about">
             <span className="eyebrow">OUR STORY</span>
             <h2>{siteSettings.aboutTitle}</h2>
            <p>{siteSettings.aboutDescription}</p>
           </section>
 
-          <section className="brand-news-section" id="news">
+              </div>
+            )}
+            {activePage === 'news' && (
+              <div className="standalone-page">          <section className="brand-news-section" id="news">
             <span className="eyebrow">FROM OUR WORKSHOP</span>
             <h2>Урлан бүтээх үйл явц</h2>
             <p>Монгол эсгий, уламжлалт ур хийц, бүтээл бүрийн ард шингэсэн хөдөлмөр, түүхийг бидэнтэй хамт мэдрээрэй.</p>
             <a href={siteSettings.facebookUrl || DEFAULT_SITE_SETTINGS.facebookUrl} target="_blank" rel="noreferrer" className="news-link">Шинэ мэдээлэл Facebook-ээс үзэх ↗</a>
           </section>
 
-          <section className="account-intro-section" id="my-account">
+              </div>
+            )}
+            {activePage === 'account' && (
+              <div className="standalone-page">          <section className="account-intro-section" id="my-account">
             <span className="eyebrow">YOUR ACCOUNT</span>
             <h2>Тавтай морилно уу.</h2>
             <p>Захиалга болон хэрэглэгчийн хувийн булангийн нэвтрэлт, бүртгэлийг дараагийн шатанд идэвхжүүлнэ. Одоогоор бүтээгдэхүүнээ сонгон захиалгаа шууд илгээх боломжтой.</p>
             <a href="#products" className="primary-button">Бүтээлүүд үзэх</a>
           </section>
-        </main>
-  
-        <footer className="footer" id="contact">
-          <a href="/" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
-          <p>{siteSettings.contactTagline || DEFAULT_SITE_SETTINGS.contactTagline}</p>
-          {siteSettings.contactPhone && <a href={`tel:${siteSettings.contactPhone}`}>Утас: {siteSettings.contactPhone}</a>}
-          {siteSettings.contactEmail && <a href={`mailto:${siteSettings.contactEmail}`}>Имэйл: {siteSettings.contactEmail}</a>}
-          {siteSettings.contactAddress && <p className="footer-address">Хаяг: {siteSettings.contactAddress}</p>}
-          <a
-            href={siteSettings.facebookUrl || DEFAULT_SITE_SETTINGS.facebookUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Facebook — Emeegiinuglaash
-          </a>
-          <small>© {new Date().getFullYear()} EMEEGIINUGLAASH. Бүх эрх хуулиар хамгаалагдсан.</small>
-        </footer>
+              </div>
+            )}
+            {activePage === 'contact' && (
+              <section className="contact-page standalone-page" id="contact">
+                <span className="eyebrow">CONTACT</span>
+                <h2>Бидэнтэй холбогдох</h2>
+                <p>{siteSettings.contactTagline || DEFAULT_SITE_SETTINGS.contactTagline}</p>
+                {siteSettings.contactPhone && <p>Утас: <a href={`tel:${siteSettings.contactPhone}`}>{siteSettings.contactPhone}</a></p>}
+                {siteSettings.contactEmail && <p>Имэйл: <a href={`mailto:${siteSettings.contactEmail}`}>{siteSettings.contactEmail}</a></p>}
+                {siteSettings.contactAddress && <p>Хаяг: {siteSettings.contactAddress}</p>}
+                <a href={siteSettings.facebookUrl || DEFAULT_SITE_SETTINGS.facebookUrl} target="_blank" rel="noreferrer" className="primary-button">Facebook хуудас ↗</a>
+              </section>
+            )}
+          </main>
+          <footer className="footer compact-footer">
+            <a href="/" className="brand-name" onClick={(e) => { e.preventDefault(); setActivePage('home'); }}>EMEEGIINUGLAASH<span>.</span></a>
+            <small>© {new Date().getFullYear()} EMEEGIINUGLAASH. Бүх эрх хуулиар хамгаалагдсан.</small>
+          </footer>
         </div>
       </div>
     );
