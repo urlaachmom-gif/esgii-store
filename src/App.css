@@ -919,3 +919,32 @@ a { color: inherit; text-decoration: none; }
   .storefront .navbar nav a { white-space: nowrap; font-size: 10px; }
   .storefront .navbar nav a::before { margin-right: 5px; }
 }
+
+/* Premium fixed sidebar storefront layout */
+.site-sidebar{position:fixed;inset:0 auto 0 0;width:258px;z-index:100;display:flex;flex-direction:column;padding:30px 20px 22px;background:linear-gradient(180deg,rgba(5,17,34,.98),rgba(3,11,23,.98));border-right:1px solid rgba(112,177,226,.16);box-shadow:18px 0 55px rgba(0,0,0,.18)}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:5px 7px 32px;color:var(--white)}
+.sidebar-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#041523;font-family:'Noto Serif',serif;font-size:25px;font-weight:700;background:linear-gradient(135deg,#8af8ef,#18d9d0 55%,#3e9bff);box-shadow:0 0 26px rgba(24,217,208,.24)}
+.sidebar-brand-copy{font-size:12px;font-weight:800;letter-spacing:1.2px;line-height:1.5}
+.sidebar-brand-copy small{display:block;margin-top:4px;color:#7895b2;font-size:8px;letter-spacing:2px}
+.sidebar-label{padding:0 12px;margin:8px 0 12px;color:#66829e;font-size:9px;font-weight:800;letter-spacing:2px}
+.sidebar-nav{display:grid;gap:6px}
+.sidebar-link{min-height:46px;padding:0 13px;display:flex;align-items:center;gap:13px;border:1px solid transparent;border-radius:12px;color:#a8bdd2;font-size:12px;font-weight:650;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.sidebar-link span{width:18px;color:#6e9ab9;font-size:18px;text-align:center}
+.sidebar-link:hover,.sidebar-link.active{color:#eafaff;background:linear-gradient(100deg,rgba(36,123,255,.16),rgba(24,217,208,.07));border-color:rgba(71,175,220,.16);transform:translateX(2px)}
+.sidebar-link.active span,.sidebar-link:hover span{color:var(--teal)}
+.sidebar-bottom{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+.sidebar-login{color:var(--teal);background:rgba(24,217,208,.06);border-color:rgba(24,217,208,.15)}
+.sidebar-admin{display:flex;justify-content:space-between;margin:15px 8px 0;padding:12px 4px;color:#718da8;font-size:10px}
+.sidebar-admin:hover{color:var(--teal)}
+.sidebar-footnote{margin:22px 8px 0;color:#526d88;font-size:9px;line-height:1.9}
+.site-content{min-height:100vh;margin-left:258px;width:calc(100% - 258px)}
+.mobile-topbar{display:none}
+.site-content .hero{min-height:680px;padding-left:8%;padding-right:8%}
+.site-content .products-section,.site-content .order-section,.site-content .about-section,.site-content .brand-news-section,.site-content .account-intro-section,.site-content .footer{padding-left:8%;padding-right:8%}
+.brand-news-section,.account-intro-section{padding-top:100px;padding-bottom:100px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 85% 30%,rgba(36,123,255,.10),transparent 42%)}
+.brand-news-section h2,.account-intro-section h2{margin:18px 0;color:var(--white);font-family:'Noto Serif',serif;font-size:clamp(30px,4vw,48px);font-weight:500}
+.brand-news-section p,.account-intro-section p{max-width:650px;color:#a9bdd3;font-size:14px;line-height:2}
+.news-link{display:inline-flex;margin-top:20px;color:var(--teal);font-size:12px;font-weight:800}
+.account-intro-section .primary-button{margin-top:20px}
+@media(max-width:1050px){.site-sidebar{width:225px;padding-left:14px;padding-right:14px}.site-content{margin-left:225px;width:calc(100% - 225px)}.site-content .hero{gap:35px;padding-left:6%;padding-right:6%}}
+@media(max-width:760px){.site-sidebar{position:relative;inset:auto;width:100%;height:auto;padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--line);box-shadow:none}.sidebar-brand{padding:0 4px 10px}.sidebar-mark{width:35px;height:35px;border-radius:11px;font-size:21px}.sidebar-brand-copy{font-size:10px}.sidebar-brand-copy small{font-size:7px}.sidebar-label{display:none}.sidebar-nav{display:flex;gap:5px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}.sidebar-nav::-webkit-scrollbar{display:none}.sidebar-link{min-height:36px;padding:0 10px;gap:6px;white-space:nowrap;font-size:10px}.sidebar-link span{font-size:14px;width:auto}.sidebar-bottom{display:flex;align-items:center;gap:5px;margin:5px 0 0;padding:7px 0 0;border-top:1px solid var(--line)}.sidebar-bottom>.sidebar-label,.sidebar-admin{display:none}.sidebar-bottom .sidebar-link{flex:1;justify-content:center;min-height:34px}.sidebar-footnote{display:none}.site-content{margin-left:0;width:100%}.mobile-topbar{display:none}.site-content .hero{min-height:570px;padding:65px 7%;grid-template-columns:1fr;gap:30px}.site-content .hero-image{max-width:520px;width:100%;margin:0 auto}.site-content .products-section,.site-content .order-section,.site-content .about-section,.site-content .brand-news-section,.site-content .account-intro-section,.site-content .footer{padding-left:7%;padding-right:7%}}

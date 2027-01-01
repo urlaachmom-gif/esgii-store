@@ -51,16 +51,6 @@
   function App() {
     const isAdminPage = window.location.pathname === '/admin';
 
-    // Soft neon spotlight that follows the mouse across the page.
-    useEffect(() => {
-      const moveSpotlight = (event) => {
-        document.documentElement.style.setProperty('--mouse-x', `${event.clientX}px`);
-        document.documentElement.style.setProperty('--mouse-y', `${event.clientY}px`);
-      };
-      window.addEventListener('mousemove', moveSpotlight, { passive: true });
-      return () => window.removeEventListener('mousemove', moveSpotlight);
-    }, []);
-  
     const [products, setProducts] = useState(defaultProducts);
     const [productsLoading, setProductsLoading] = useState(true);
     const [selectedProduct, setSelectedProduct] = useState(null);
@@ -898,17 +888,33 @@
     return (
       <div className="storefront" style={{ backgroundColor: siteSettings.backgroundColor, color: siteSettings.textColor, '--site-accent': siteSettings.accentColor }}>
         <style>{`.storefront { background: ${siteSettings.backgroundColor} !important; color: ${siteSettings.textColor} !important; } .storefront main > section { color: ${siteSettings.textColor}; } .storefront .primary-button, .storefront .nav-order, .storefront .product-order-button { background-color: ${siteSettings.accentColor}; border-color: ${siteSettings.accentColor}; } .storefront .hero, .storefront .intro-strip, .storefront .products-section, .storefront .order-section, .storefront .about-section, .storefront .footer { background-color: transparent; color: ${siteSettings.textColor}; }`}</style>
-        <header className="navbar">
-          <a href="/" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
-          <nav>
-            <a href="#products">Бүтээгдэхүүн</a>
-            <a href="#about">Бидний тухай</a>
-            <a href="#contact">Холбоо барих</a>
+        <aside className="site-sidebar">
+          <a href="#home" className="sidebar-brand">
+            <span className="sidebar-mark">Э</span>
+            <span className="sidebar-brand-copy">EMEEGIINUGLAASH<small>MONGOLIAN FELT CRAFT</small></span>
+          </a>
+          <div className="sidebar-label">ҮНДСЭН ЦЭС</div>
+          <nav className="sidebar-nav" aria-label="Үндсэн цэс">
+            <a className="sidebar-link active" href="#home"><span>⌂</span> Нүүр хуудас</a>
+            <a className="sidebar-link" href="#products"><span>✧</span> Бүтээгдэхүүн</a>
+            <a className="sidebar-link" href="#about"><span>◈</span> Бидний тухай</a>
+            <a className="sidebar-link" href="#news"><span>▤</span> Мэдээ, мэдээлэл</a>
+            <a className="sidebar-link" href="#contact"><span>⌖</span> Холбоо барих</a>
           </nav>
+          <div className="sidebar-bottom">
+            <div className="sidebar-label">ХЭРЭГЛЭГЧ</div>
+            <a className="sidebar-link" href="#my-account"><span>◉</span> Миний булан</a>
+            <a className="sidebar-link sidebar-login" href="#my-account"><span>↗</span> Нэвтрэх / Бүртгүүлэх</a>
+            <a className="sidebar-admin" href="/admin">Админ удирдлага <span>↗</span></a>
+          </div>
+          <div className="sidebar-footnote">© {new Date().getFullYear()} EMEEGIINUGLAASH<br/>Монгол урлал • Сэтгэл шингэсэн бүтээл</div>
+        </aside>
+        <div className="site-content">
+        <div className="mobile-topbar">
+          <a href="#home" className="brand-name">EMEEGIINUGLAASH<span>.</span></a>
           <a className="nav-order" href="#products">Захиалах</a>
-        </header>
-  
-        <main>
+        </div>
+        <main id="home">
           <section className="hero">
             <div className="hero-content">
               <span className="eyebrow">{siteSettings.heroEyebrow}</span>
@@ -1119,6 +1125,20 @@
             <h2>{siteSettings.aboutTitle}</h2>
            <p>{siteSettings.aboutDescription}</p>
           </section>
+
+          <section className="brand-news-section" id="news">
+            <span className="eyebrow">FROM OUR WORKSHOP</span>
+            <h2>Урлан бүтээх үйл явц</h2>
+            <p>Монгол эсгий, уламжлалт ур хийц, бүтээл бүрийн ард шингэсэн хөдөлмөр, түүхийг бидэнтэй хамт мэдрээрэй.</p>
+            <a href={siteSettings.facebookUrl || DEFAULT_SITE_SETTINGS.facebookUrl} target="_blank" rel="noreferrer" className="news-link">Шинэ мэдээлэл Facebook-ээс үзэх ↗</a>
+          </section>
+
+          <section className="account-intro-section" id="my-account">
+            <span className="eyebrow">YOUR ACCOUNT</span>
+            <h2>Тавтай морилно уу.</h2>
+            <p>Захиалга болон хэрэглэгчийн хувийн булангийн нэвтрэлт, бүртгэлийг дараагийн шатанд идэвхжүүлнэ. Одоогоор бүтээгдэхүүнээ сонгон захиалгаа шууд илгээх боломжтой.</p>
+            <a href="#products" className="primary-button">Бүтээлүүд үзэх</a>
+          </section>
         </main>
   
         <footer className="footer" id="contact">
@@ -1136,6 +1156,7 @@
           </a>
           <small>© {new Date().getFullYear()} EMEEGIINUGLAASH. Бүх эрх хуулиар хамгаалагдсан.</small>
         </footer>
+        </div>
       </div>
     );
   }
