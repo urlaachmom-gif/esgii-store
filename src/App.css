@@ -1,4 +1,8 @@
- @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;500;600;700&display=swap');
+ 
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;500;600;700&display=swap');
 
 :root {
   --night: #071426;
@@ -39,18 +43,26 @@ body {
   --mouse-y: 35vh;
 }
 
-/* A subtle blue/teal pool of light that tracks the desktop cursor. */
+/* Bright, soft cursor-following spotlight inspired by the Momade Academy reference. */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 9999;
   pointer-events: none;
   background:
-    radial-gradient(440px circle at var(--mouse-x) var(--mouse-y), rgba(36, 123, 255, .13), transparent 62%),
-    radial-gradient(260px circle at var(--mouse-x) var(--mouse-y), rgba(24, 217, 208, .09), transparent 68%);
-  opacity: .95;
-  transition: opacity .25s ease;
+    radial-gradient(520px circle at var(--mouse-x) var(--mouse-y),
+      rgba(36, 123, 255, .28) 0%,
+      rgba(36, 123, 255, .16) 24%,
+      rgba(24, 217, 208, .10) 42%,
+      transparent 70%),
+    radial-gradient(230px circle at var(--mouse-x) var(--mouse-y),
+      rgba(24, 217, 208, .19) 0%,
+      rgba(24, 217, 208, .08) 38%,
+      transparent 72%);
+  opacity: 1;
+  mix-blend-mode: screen;
+  transition: background-position .08s linear;
 }
 
 #root {
