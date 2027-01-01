@@ -411,7 +411,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
 }
 .order-form input, .order-form select, .order-form textarea,
-.product-editor input, .product-editor textarea, .admin-login-card input {
+.product-editor input, .product-editor select, .product-editor textarea, .admin-login-card input {
   width: 100%;
   min-height: 47px;
   padding: 12px 14px;
@@ -424,7 +424,7 @@ a { color: inherit; text-decoration: none; }
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 .order-form input:focus, .order-form select:focus, .order-form textarea:focus,
-.product-editor input:focus, .product-editor textarea:focus, .admin-login-card input:focus {
+.product-editor input:focus, .product-editor select:focus, .product-editor textarea:focus, .admin-login-card input:focus {
   border-color: var(--teal);
   box-shadow: 0 0 0 3px rgba(24,217,208,.1);
 }

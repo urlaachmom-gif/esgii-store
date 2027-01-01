@@ -33,6 +33,12 @@
   const DEFAULT_SITE_SETTINGS = {
     heroEyebrow: 'MONGOLIAN FELT CRAFT', heroTitle: 'Монгол өв соёл.',
     heroTitleEmphasis: 'Орчин үеийн мэдрэмж.',
+    heroTranslations: {
+      mn: { title: 'Монголын өв соёл,', emphasis: 'орчин үеийн мэдрэмж.' },
+      en: { title: 'Mongolian heritage,', emphasis: 'a modern feeling.' },
+      ru: { title: 'Монгольское наследие,', emphasis: 'современное ощущение.' },
+      zh: { title: '蒙古文化传承，', emphasis: '现代生活美学。' },
+    },
     heroDescription: 'Байгалийн цэвэр эсгий, монгол ур хийц, сэтгэл шингэсэн бүтээлүүдийг танд хүргэж байна.',
     heroButton: 'Бүтээлүүд үзэх', heroImage: '',
     aboutTitle: 'Монгол эсгий урлалын үнэ цэнэ',
@@ -47,6 +53,17 @@
     facebookUrl: 'https://www.facebook.com/share/1dNWU2JQGY/',
     backgroundColor: '#071426', textColor: '#eaf6ff', accentColor: '#18d9d0',
   };
+
+  const normalizeHeroTranslations = (settings) =>
+    Object.fromEntries(
+      Object.entries(DEFAULT_SITE_SETTINGS.heroTranslations).map(([locale, fallback]) => {
+        const saved = settings.heroTranslations?.[locale] || {};
+        return [locale, {
+          title: saved.title || (locale === 'mn' && settings.heroTitle) || fallback.title,
+          emphasis: saved.emphasis || (locale === 'mn' && settings.heroTitleEmphasis) || fallback.emphasis,
+        }];
+      })
+    );
  
   function App() {
     const isAdminPage = window.location.pathname === '/admin';
@@ -90,6 +107,7 @@
     const [siteImageFile, setSiteImageFile] = useState(null);
     const [siteImagePreview, setSiteImagePreview] = useState('');
     const [savingSiteSettings, setSavingSiteSettings] = useState(false);
+    const [heroTextLanguage, setHeroTextLanguage] = useState('mn');
   
     const [editingProduct, setEditingProduct] = useState(null);
     const [productName, setProductName] = useState('');
@@ -166,6 +184,7 @@
     if (error) { console.error('Site settings loading error:', error); return; }
     if (data?.settings) {
       const saved = { ...data.settings };
+      saved.heroTranslations = normalizeHeroTranslations(saved);
       if (saved.backgroundColor === '#f8f6f1') saved.backgroundColor = DEFAULT_SITE_SETTINGS.backgroundColor;
       if (saved.textColor === '#29251f') saved.textColor = DEFAULT_SITE_SETTINGS.textColor;
       if (saved.accentColor === '#8b6f4e') saved.accentColor = DEFAULT_SITE_SETTINGS.accentColor;
@@ -176,6 +195,24 @@
  
   function updateSiteSetting(key, value) {
     setSiteSettings((current) => ({ ...current, [key]: value }));
+  }
+
+  function updateHeroText(key, value) {
+    setSiteSettings((current) => {
+      const heroTranslations = {
+        ...current.heroTranslations,
+        [heroTextLanguage]: {
+          ...current.heroTranslations[heroTextLanguage],
+          [key]: value,
+        },
+      };
+      return {
+        ...current,
+        heroTranslations,
+        ...(heroTextLanguage === 'mn' && key === 'title' ? { heroTitle: value } : {}),
+        ...(heroTextLanguage === 'mn' && key === 'emphasis' ? { heroTitleEmphasis: value } : {}),
+      };
+    });
   }
  
   function handleSiteImageChange(event) {
@@ -979,8 +1016,15 @@
                <form className="product-editor" onSubmit={saveSiteSettings}>
                  <h3>Нүүр хэсгийн бичвэр</h3>
                  <label>Жижиг гарчиг</label><input value={siteSettings.heroEyebrow} onChange={(e) => updateSiteSetting('heroEyebrow', e.target.value)} />
-                 <label>Үндсэн гарчиг</label><input value={siteSettings.heroTitle} onChange={(e) => updateSiteSetting('heroTitle', e.target.value)} />
-                 <label>Онцолсон гарчиг</label><input value={siteSettings.heroTitleEmphasis} onChange={(e) => updateSiteSetting('heroTitleEmphasis', e.target.value)} />
+                 <label>Гарчгийн хэл</label>
+                 <select value={heroTextLanguage} onChange={(e) => setHeroTextLanguage(e.target.value)}>
+                   <option value="mn">Монгол</option>
+                   <option value="en">English</option>
+                   <option value="ru">Русский</option>
+                   <option value="zh">中文</option>
+                 </select>
+                 <label>Үндсэн гарчиг</label><input value={siteSettings.heroTranslations[heroTextLanguage].title} onChange={(e) => updateHeroText('title', e.target.value)} />
+                 <label>Онцолсон гарчиг</label><input value={siteSettings.heroTranslations[heroTextLanguage].emphasis} onChange={(e) => updateHeroText('emphasis', e.target.value)} />
                  <label>Тайлбар</label><textarea rows="3" value={siteSettings.heroDescription} onChange={(e) => updateSiteSetting('heroDescription', e.target.value)} />
                  <label>Товчны бичвэр</label><input value={siteSettings.heroButton} onChange={(e) => updateSiteSetting('heroButton', e.target.value)} />
                  <h3 style={{ marginTop: 24 }}>Нүүр зураг</h3>
@@ -1055,7 +1099,7 @@
               <section className="hero hero-home-only">
                 <div className="hero-content">
                   <span className="eyebrow">{siteSettings.heroEyebrow}</span>
-                  <h1>{t('hero')}<br /><em>{t('hero2')}</em></h1>
+                  <h1>{siteSettings.heroTranslations?.[language]?.title || siteSettings.heroTranslations.mn.title}<br /><em>{siteSettings.heroTranslations?.[language]?.emphasis || siteSettings.heroTranslations.mn.emphasis}</em></h1>
                 </div>
                 <div className="hero-image hero-home-image">
                   <img src={siteSettings.heroImage || product1} alt="Монголын өв соёл, эсгий урлал" />
